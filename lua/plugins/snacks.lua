@@ -76,6 +76,7 @@ return {
           },
         },
         sources = {
+          snippets = require("utils.snacks").snippets,
           explorer = {
             auto_close = true,
             win = {
@@ -441,6 +442,22 @@ return {
         desc = "Search History",
       },
 
+      -- Snippets
+      {
+        "<leader>sc",
+        function()
+          Snacks.picker.snippets()
+        end,
+        desc = "Search Code Snippets",
+      },
+      {
+        "<M-s>",
+        function()
+          Snacks.picker.snippets()
+        end,
+        desc = "Search Code Snippets",
+        mode = { "n", "i" },
+      },
       -- Yanky
       {
         "<leader>sy",

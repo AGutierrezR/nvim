@@ -99,6 +99,72 @@ M.lsp_pickers_filter = {
   },
 }
 
+---Snippets picker configuration for Snacks (blink default engine)
+---@class SnacksSnippetsConfig
+M.snippets = {
+  supports_live = false,
+  preview = "preview",
+  format = function(item, picker)
+    local name = Snacks.picker.util.align(item.name, picker.align_1 + 5)
+    return {
+      { name, item.ft == "" and "Conceal" or "DiagnosticWarn" },
+      { item.description },
+    }
+  end,
+  finder = function(_, ctx)
+    local registry = require("blink.cmp.sources.snippets.default.registry").new({})
+    local snippets = {}
+    for _, snip in ipairs(registry:get_global_snippets()) do
+      snip.ft = ""
+      table.insert(snippets, snip)
+    end
+    for _, snip in ipairs(registry:get_snippets_for_ft(vim.bo.ft)) do
+      snip.ft = vim.bo.ft
+      table.insert(snippets, snip)
+    end
+    local align_1 = 0
+    for _, snip in pairs(snippets) do
+      align_1 = math.max(align_1, #snip.prefix)
+    end
+    ctx.picker.align_1 = align_1
+    local items = {}
+    for _, snip in pairs(snippets) do
+      local body = snip.body
+      if type(body) == "table" then
+        body = table.concat(body, "\n")
+      end
+      local prefix = snip.prefix
+      local description = snip.description or ""
+      description = prefix == description and "" or description
+      table.insert(items, {
+        text = prefix .. " " .. description,
+        name = prefix,
+        description = description,
+        trigger = prefix,
+        ft = snip.ft,
+        body = body,
+        preview = {
+          ft = snip.ft ~= "" and snip.ft or "text",
+          text = body,
+        },
+      })
+    end
+    return items
+  end,
+  confirm = function(picker, item)
+    picker:close()
+    local body = item.body
+    if not body or body == "" then
+      Snacks.notify.warn("No snippet to expand")
+      return
+    end
+    vim.cmd(":startinsert!")
+    vim.defer_fn(function()
+      vim.snippet.expand(body)
+    end, 50)
+  end,
+}
+
 ---Patch Snacks image placement so an image buffer is shown again
 ---after switching away and back (placement stays `hidden` otherwise).
 ---See: snacks.nvim placement.update
