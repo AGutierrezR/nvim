@@ -76,7 +76,6 @@ return {
           },
         },
         sources = {
-          snippets = require("utils.snacks").snippets,
           explorer = {
             auto_close = true,
             win = {
@@ -327,7 +326,7 @@ return {
         desc = "Grep Buffers",
       },
       {
-        "<leader>sc",
+        "<leader>s;",
         function()
           Snacks.picker.command_history()
         end,
