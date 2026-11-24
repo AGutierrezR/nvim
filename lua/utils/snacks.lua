@@ -165,6 +165,38 @@ M.snippets = {
   end,
 }
 
+---Registers 0-9 picker configuration for Snacks
+---@class SnacksRegistersConfig
+M.registers_0_9 = {
+  title = "Registers 0-9",
+  finder = function()
+    local items = {}
+    for i = 0, 9 do
+      local reg = tostring(i)
+      local value = vim.fn.getreg(reg)
+      if value ~= "" then
+        table.insert(items, {
+          reg = reg,
+          value = value,
+          text = reg .. ": " .. value,
+          preview = { text = value, ft = "text" },
+        })
+      end
+    end
+    return items
+  end,
+  format = "register",
+  preview = "preview",
+  confirm = function(picker, item)
+    picker:close()
+    if not item then return end
+    vim.cmd("startinsert!")
+    vim.defer_fn(function()
+      vim.api.nvim_put(vim.split(item.value, "\n", { plain = true }), "c", true, true)
+    end, 50)
+  end,
+}
+
 ---Patch Snacks image placement so an image buffer is shown again
 ---after switching away and back (placement stays `hidden` otherwise).
 ---See: snacks.nvim placement.update

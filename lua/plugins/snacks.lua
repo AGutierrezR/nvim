@@ -77,6 +77,7 @@ return {
         },
         sources = {
           snippets = require("utils.snacks").snippets,
+          registers_0_9 = require("utils.snacks").registers_0_9,
           explorer = {
             auto_close = true,
             win = {
@@ -462,9 +463,27 @@ return {
       {
         "<leader>sy",
         function()
+          require("lazy").load({ plugins = { "yanky.nvim" } })
           Snacks.picker.yanky()
         end,
         desc = "Yanky Ring History",
+      },
+      {
+        "<C-r><C-r>",
+        function()
+          require("lazy").load({ plugins = { "yanky.nvim" } })
+          Snacks.picker.yanky()
+        end,
+        desc = "Yanky Ring History",
+        mode = { "i" }
+      },
+      {
+        "<C-r><C-x>",
+        function()
+          Snacks.picker.registers_0_9()
+        end,
+        desc = "Registers 0-9",
+        mode = { "i" },
       },
 
       -- Undo

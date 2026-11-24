@@ -3,7 +3,7 @@
 return {
   "gbprod/yanky.nvim",
   -- event = "LazyFile",
-    keys = {
+  keys = {
     { "p", "<Plug>(YankyPutAfter)", mode = { "n", "x" } },
     { "P", "<Plug>(YankyPutBefore)", mode = { "n", "x" } },
 
