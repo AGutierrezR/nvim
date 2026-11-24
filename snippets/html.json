@@ -18,5 +18,44 @@
       "</picture>"
     ],
     "description": "Picture-source"
+  },
+  "Visually hidden input": {
+    "prefix": "hidden-input",
+    "scope": "html",
+    "description": "Accessible input hidden visually but kept focusable (pairs with custom tiles).",
+    "body": [
+      "<input class=\"visually-hidden\" type=\"${1:checkbox}\" id=\"${2:id}\" name=\"${3:name}\" ${4:checked}>"
+    ]
+  },
+  "Input tile": {
+    "prefix": "input-tile",
+    "scope": "html",
+    "description": "Visually-hidden input + input-tile. Works for radio or checkbox; remove the custom-indicator span for radios and the addon-price span if not needed.",
+    "body": [
+      "<input class=\"visually-hidden\" type=\"${1:checkbox}\" id=\"${2:id}\" name=\"${3:name}\" value=\"${4:value}\" ${5:checked}>",
+      "<div class=\"input-tile\" data-type=\"${1}\">",
+      "  ${6:<span class=\"custom-indicator\"></span>}",
+      "  <div class=\"input-tile__content\">",
+      "    <p>${7:Label}</p>",
+      "  </div>",
+      "</div>"
+    ]
+  },
+  "Switch toggle": {
+    "prefix": "input-switch-toggle",
+    "scope": "html",
+    "description": "Accessible toggle switch (monthly/yearly style). Requires the Switch toggle CSS snippet.",
+    "body": [
+      "<div class=\"switch-container\">",
+      "  <label class=\"switch\">",
+      "    <span>${1:Monthly}</span>",
+      "    <input type=\"checkbox\" role=\"switch\" class=\"switch-input\" aria-label=\"${2:Toggle}\">",
+      "    <span class=\"switch-track\">",
+      "      <span class=\"switch-thumb\"></span>",
+      "    </span>",
+      "    <span>${3:Yearly}</span>",
+      "  </label>",
+      "</div>"
+    ]
   }
 }
