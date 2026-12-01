@@ -67,5 +67,7 @@ return {
     keymap("n", "<leader>ao", _99.open, { desc = "99: Open prompt with selection" })
 
     keymap({ "n", "x" }, "<leader>at", _99.tutorial, { desc = "99: Open tutorial" })
+    keymap({ "n", "x" }, "<leader>am", require("99.extensions.snacks").select_model, { desc = "99: Open select model" })
+    keymap({ "n", "x" }, "<leader>aP", require("99.extensions.snacks").select_provider, { desc = "99: Open select provider" })
   end,
 }
