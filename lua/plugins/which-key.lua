@@ -49,7 +49,15 @@ return {
       group = "󰹍 ",
     },
   },
-  keys = {},
+  keys = {
+    {
+      "<C-w><space>",
+      function()
+        require("which-key").show({ keys = "<C-w>", loop = true })
+      end,
+      desc = "Window Hydra Mode (which-key)",
+    },
+  },
   config = function(_, opts)
     local wk = require("which-key")
     wk.setup(opts)
