@@ -215,7 +215,19 @@ keymap("n", "<leader>fya", ":let @+ = expand('%:p')<cr>", { desc = "Copy absolut
 keymap("n", "<leader>fyr", ":let @+ = expand('%:.')<cr>", { desc = "Copy relative filepath", silent = true })
 keymap("n", "<leader>fyn", ":let @+ = expand('%:t')<cr>", { desc = "Copy filename", silent = true })
 
--- ════════════════════════════════════════════════════════════════════════════
+-- Open current file in system file explorer (like yazi reveal)
+keymap("n", "<leader>fO", function()
+  local file = vim.fn.expand("%:p")
+  if vim.fn.has("mac") == 1 then
+    vim.fn.jobstart({ "open", "-R", file }, { detach = true })
+  elseif vim.fn.has("unix") == 1 then
+    vim.fn.jobstart({ "xdg-open", file }, { detach = true })
+  else
+    vim.fn.jobstart({ "start", file }, { detach = true })
+  end
+end, { desc = "Open current file in system file explorer", silent = true })
+
+-- ═══════════════════════════════════════════════════════════════════════════
 -- Buffer and Tab Management
 -- ════════════════════════════════════════════════════════════════════════════
 
