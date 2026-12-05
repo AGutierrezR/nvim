@@ -1,0 +1,21 @@
+# Neovim session files
+session.vim
+
+# Cache directory
+state/
+
+# OS-specific
+.DS_Store
+
+# Backup files
+*.bak
+*.pyc
+*.pyo
+
+# IDE specific
+.vscode/
+.idea/
+
+# Package manager lock file
+lazy-lock.json
+
