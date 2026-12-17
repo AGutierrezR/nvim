@@ -107,7 +107,7 @@ return {
 
 			for prefix, info in pairs(goto_maps) do
 				local key_lower = prefix:lower()
-				local key_upper = prefix:upper()
+				-- local key_upper = prefix:upper()
 
 				vim.keymap.set(modes, "]" .. key_lower, function()
 					move.goto_next_start(info.key, "textobjects")
@@ -115,12 +115,12 @@ return {
 				vim.keymap.set(modes, "[" .. key_lower, function()
 					move.goto_previous_start(info.key, "textobjects")
 				end, { desc = "Prev " .. info.desc .. " start" })
-				vim.keymap.set(modes, "]" .. key_upper, function()
-					move.goto_next_end(info.key, "textobjects")
-				end, { desc = "Next " .. info.desc .. " end" })
-				vim.keymap.set(modes, "[" .. key_upper, function()
-					move.goto_previous_end(info.key, "textobjects")
-				end, { desc = "Prev " .. info.desc .. " end" })
+				-- vim.keymap.set(modes, "]" .. key_upper, function()
+				-- 	move.goto_next_end(info.key, "textobjects")
+				-- end, { desc = "Next " .. info.desc .. " end" })
+				-- vim.keymap.set(modes, "[" .. key_upper, function()
+				-- 	move.goto_previous_end(info.key, "textobjects")
+				-- end, { desc = "Prev " .. info.desc .. " end" })
 			end
 		end,
 		dependencies = {

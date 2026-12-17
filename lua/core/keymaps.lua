@@ -45,11 +45,19 @@ keymap("n", "<leader>re", "<cmd>restart<cr>", { desc = "Restart Neovim" })
 -- keymap("n", "<leader>Qq", "<cmd>q<cr>", { desc = "Quit" })
 -- keymap("n", "<leader>QQ", "<cmd>qa<cr>", { desc = "Quit All" })
 
--- Clear search highlighting
-keymap("n", "<Esc>", ":nohlsearch<cr>", { silent = true, desc = "Clear search highlighting" })
+-- Clear search highlighting and multicursors
+keymap("n", "<Esc>", function()
+  vim.cmd("nohlsearch")
+  local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { silent = true, desc = "Clear search highlighting and multicursors" })
 
 -- remove Q keymap
-keymap("n", "Q", "<nop>")
+-- Disable Q (Ex mode) only on Neovim < 0.13
+local nvim_version = vim.version()
+if nvim_version.major == 0 and nvim_version.minor < 13 then
+  keymap("n", "Q", "<nop>")
+end
 
 -- quickfix list (toggle open/close)
 local function toggle_quickfix()
