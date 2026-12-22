@@ -1,0 +1,101 @@
+* Neovim Motions / Textobjects
+
+Motions and textobjects defined in this config. Source: =lua/plugins/=.
+
+** Treesitter textobject moves
+
+[[https://github.com/nvim-treesitter/nvim-treesitter-textobjects][nvim-treesitter/nvim-treesitter-textobjects]]
+
+| Key  | Description                               | Mode          |
+|------+-------------------------------------------+---------------|
+| =]f= | Next function start (=@function.outer=)   | =n=, =x=, =o= |
+| =[f= | Prev function start (=@function.outer=)   | =n=, =x=, =o= |
+| =]c= | Next class start (=@class.outer=)         | =n=, =x=, =o= |
+| =[c= | Prev class start (=@class.outer=)         | =n=, =x=, =o= |
+| =]a= | Next parameter start (=@parameter.outer=) | =n=, =x=, =o= |
+| =[a= | Prev parameter start (=@parameter.outer=) | =n=, =x=, =o= |
+
+Notes:
+- =set_jumps = true= (moves added to jumplist).
+- End variants (=[]F= / =[]C= / =[]A=) commented out in config.
+
+** Treesitter unit (textobject selection)
+
+[[https://github.com/David-Kunz/treesitter-unit][David-Kunz/treesitter-unit]]
+
+| Key | Description            | Mode     |
+|-----+------------------------+----------|
+| =u= | Select treesitter unit | =x=, =o= |
+
+** mini.ai textobjects
+
+[[https://github.com/echasnovski/mini.ai][echasnovski/mini.ai]]
+
+Base mappings:
+| Key | Description       |
+|-----+-------------------|
+| =a= | Around textobject |
+| =i= | Inside textobject |
+
+Next/last variants disabled (=around_next/inside_next/around_last/inside_last = ""=).
+
+Custom textobjects:
+| Key         | Description                              | Source                                               |
+|-------------+------------------------------------------+------------------------------------------------------|
+| =af= / =if= | Function outer/inner                     | Treesitter =@function.outer= / =@function.inner=     |
+| =ac= / =ic= | Class outer/inner                        | Treesitter =@class.outer= / =@class.inner=           |
+| =ad= / =id= | Digits                                   | Pattern =%f[%d]%d+=                                  |
+| =ae= / =ie= | Word segment (camelCase/snake_case/etc.) | Regex patterns                                       |
+| =au= / =iu= | Function call usage                      | =gen_spec.function_call()=                           |
+| =aU= / =iU= | Function call (name without dot)         | =gen_spec.function_call({ name_pattern = "[%w_]" })= |
+| =ag= / =ig= | Whole file/buffer                        | Custom range (line 1..$)                             |
+
+Notes:
+- =silent = true=.
+- mini.ai built-in textobjects remain available unless overridden (e.g. =f= overridden by treesitter function).
+
+** nvim-spider (word motions)
+
+[[https://github.com/chrisgrieser/nvim-spider][chrisgrieser/nvim-spider]]
+
+| Key  | Description                   | Mode          |
+|------+-------------------------------+---------------|
+| =w=  | Next word (spider)            | =n=, =o=, =x= |
+| =e=  | End of word (spider)          | =n=, =o=, =x= |
+| =b=  | Previous word (spider)        | =n=, =o=, =x= |
+| =ge= | Previous end of word (spider) | =n=, =o=, =x= |
+
+** Flash (jump motions)
+
+[[https://github.com/folke/flash.nvim][folke/flash.nvim]]
+
+| Key         | Description                      | Mode          |
+|-------------+----------------------------------+---------------|
+| =gjj=       | Flash jump                       | =n=, =x=, =o= |
+| =gjr=       | Flash repeat last search         | =n=, =x=, =o= |
+| =gjt=       | Flash Treesitter                 | =n=, =x=, =o= |
+| =gjl=       | Flash jump to line               | =n=, =x=, =o= |
+| =r=         | Remote Flash (operator-pending)  | =o=           |
+| =R=         | Treesitter Search                | =o=, =x=      |
+| =<c-s>=     | Toggle Flash Search              | =c=           |
+| =<c-space>= | Treesitter incremental selection | =n=, =x=, =o= |
+
+** CsvView textobjects (csv/tsv buffers)
+
+[[https://github.com/hat0uma/csvview.nvim][hat0uma/csvview.nvim]]
+
+| Key  | Description | Mode     |
+|------+-------------+----------|
+| =if= | Field inner | =o=, =x= |
+| =af= | Field outer | =o=, =x= |
+
+** Other motion-related keymaps
+
+| Key         | Description              | Source         | Mode     |
+|-------------+--------------------------+----------------+----------|
+| =]]=        | Next reference           | [[https://github.com/RRethy/vim-illuminate][vim-illuminate]] | =n=      |
+| =[[=        | Prev reference           | [[https://github.com/RRethy/vim-illuminate][vim-illuminate]] | =n=      |
+| =]h= / =[h= | Next/prev git hunk       | [[https://github.com/lewis6991/gitsigns.nvim][gitsigns.nvim]]  | =n=      |
+| =]H= / =[H= | Last/first git hunk      | gitsigns.nvim  | =n=      |
+| =ih=        | Select hunk (textobject) | gitsigns.nvim  | =o=, =x= |
+

@@ -1,0 +1,661 @@
+* Neovim Keymaps Documentation
+
+Keymaps for this Neovim config. Sources: =lua/core/keymaps.lua= + plugin specs in =lua/plugins/=.
+
+- Default =<leader>=: =<Space>=
+- Default =<localleader>=: =\\= (per Neovim default)
+
+** Core / Essential
+
+| Key          | Description                                  | Mode     |
+|--------------+----------------------------------------------+----------|
+| =<C-a>=      | Beginning of line                            | =i=, =c= |
+| =<C-x><C-a>= | Insert previously inserted text              | =i=, =c= |
+| =<C-b>=      | Back / move cursor left                      | =i=, =c= |
+| =<C-d>=      | Delete char in front                         | =i=, =c= |
+| =<A-d>=      | Delete word in front                         | =i=      |
+| =<C-e>=      | End of line                                  | =i=      |
+| =<C-f>=      | Move cursor right                            | =i=, =c= |
+| =<C-x><C-f>= | (cmdline) move cursor right                  | =c=      |
+| =<A-f>=      | Move forward one word                        | =i=      |
+| =<A-b>=      | Move backward one word                       | =i=      |
+| =<C-z>=      | Undo last change                             | =i=      |
+| =<C-S>=      | Save and go to Normal mode                   | =i=, =x= |
+| =<C-S>=      | Save                                         | =n=      |
+| =<leader>sr= | Replace word under cursor globally (confirm) | =n=      |
+| =<leader>re= | Restart Neovim                               | =n=      |
+| =<Esc>=      | Clear search highlighting and multicursors   | =n=      |
+| =Q=          | Disabled (Ex mode) on Neovim < 0.13          | =n=      |
+
+** Navigation / Windows
+
+| Key      | Description                      | Mode     |
+|----------+----------------------------------+----------|
+| =k=      | Up (wrapped)                     | =n=, =x= |
+| =j=      | Down (wrapped)                   | =n=, =x= |
+| =<C-d>=  | Scroll half page down and center | =n=      |
+| =<C-u>=  | Scroll half page up and center   | =n=      |
+| =<C-w>.= | Vertical resize +20              | =n=      |
+| =<C-w>,= | Vertical resize -20              | =n=      |
+
+** Editing
+
+| Key  | Description                              | Mode     |
+|------+------------------------------------------+----------|
+| =x=  | Delete char without copying to register  | =n=      |
+| =gV= | Select last pasted text                  | =n=      |
+| =<=  | Indent left (keep selection)             | =v=      |
+| =>=  | Indent right (keep selection)            | =v=      |
+| =YY= | Yank block ={}=                          | =n=      |
+| =J=  | Better join lines                        | =n=      |
+| =X=  | Split line (opposite of =J=)             | =n=      |
+| =g/= | Search inside visual selection           | =x=      |
+| =gy= | Copy to system clipboard                 | =n=, =v= |
+| =yc= | Move yank register 0 to system clipboard | =n=      |
+| =gY= | Yank to clipboard EOL                    | =n=      |
+| =gp= | Paste from system clipboard (after)      | =n=, =v= |
+| =gP= | Paste from system clipboard (above)      | =n=, =v= |
+| =gO= | Put empty line above                     | =n=      |
+| =go= | Put empty line below                     | =n=      |
+
+** Files
+
+| Key           | Description                               | Mode |
+|---------------+-------------------------------------------+------|
+| =<leader>fn=  | New file                                  | =n=  |
+| =<leader>fyp= | Copy relative filepath with line:col      | =n=  |
+| =<leader>fya= | Copy absolute filepath                    | =n=  |
+| =<leader>fyr= | Copy relative filepath                    | =n=  |
+| =<leader>fyn= | Copy filename                             | =n=  |
+| =<leader>fO=  | Open current file in system file explorer | =n=  |
+
+** Buffers / Tabs
+
+| Key                  | Description                    | Mode |
+|----------------------+--------------------------------+------|
+| =ga=                 | Switch to last accessed buffer | =n=  |
+| =<leader>bD=         | Delete buffer and window       | =n=  |
+| =<C-t>=              | New tab                        | =n=  |
+| =<leader><tab><tab>= | New tab                        | =n=  |
+| =<leader><tab>l=     | Last tab                       | =n=  |
+| =<leader><tab>o=     | Close other tabs               | =n=  |
+| =<leader><tab>f=     | First tab                      | =n=  |
+| =<leader><tab>]=     | Next tab                       | =n=  |
+| =<leader><tab>d=     | Close tab                      | =n=  |
+| =<leader><tab>[=     | Previous tab                   | =n=  |
+
+** Quickfix / Diagnostics
+
+| Key          | Description              | Mode |
+|--------------+--------------------------+------|
+| =<leader>q=  | Toggle quickfix list     | =n=  |
+| =[q=         | Prev quickfix item       | =n=  |
+| =]q=         | Next quickfix item       | =n=  |
+| =<leader>cd= | Line diagnostics (float) | =n=  |
+| =]d=         | Next diagnostic          | =n=  |
+| =[d=         | Prev diagnostic          | =n=  |
+| =]e=         | Next error               | =n=  |
+| =[e=         | Prev error               | =n=  |
+| =]w=         | Next warning             | =n=  |
+| =[w=         | Prev warning             | =n=  |
+
+** Terminal / TMUX / Emacs
+
+| Key          | Description                                     | Mode |
+|--------------+-------------------------------------------------+------|
+| =<C-f>=      | TMUX sessionizer (=tmux neww tmux-sessionizer=) | =n=  |
+| =<leader>zt= | Open terminal                                   | =n=  |
+| =<Esc><Esc>= | Exit terminal mode                              | =t=  |
+| =<C-/>=      | Hide terminal                                   | =t=  |
+| =<c-_>=      | Hide terminal (which_key_ignore)                | =t=  |
+| =<C-x><C-s>= | Save file (Emacs style)                         | =n=  |
+| =<C-x><C-c>= | Quit (Emacs style)                              | =n=  |
+
+** Spelling
+
+| Key           | Description                             | Mode |
+|---------------+-----------------------------------------+------|
+| =<leader>Sle= | Spelling language English               | =n=  |
+| =<leader>Sls= | Spelling language Spanish               | =n=  |
+| =<leader>Slb= | Spelling language Spanish + English     | =n=  |
+| =<leader>Ss=  | Accept first spelling suggestion        | =n=  |
+| =<leader>Sg=  | Add word to spellfile                   | =n=  |
+| =<leader>Su=  | Undo spell (remove word from spellfile) | =n=  |
+| =<leader>Sr=  | Repeat correction on all instances      | =n=  |
+
+** which-key groups
+
+[[https://github.com/folke/which-key.nvim][folke/which-key.nvim]]
+
+| Key             | Group                         | Mode |
+|-----------------+-------------------------------+------|
+| =<leader>a=     | +AI                           | =n=  |
+| =<leader>b=     | +Buffers                      | =n=  |
+| =<leader>c=     | +Code                         | =n=  |
+| =<leader>cl=    | +LSP                          | =n=  |
+| =<leader>cy=    | +Yarn                         | =n=  |
+| =<leader>d=     | +Debug                        | =n=  |
+| =<leader>f=     | +Files/Find                   | =n=  |
+| =<leader>fy=    | +yank filepath                | =n=  |
+| =<leader>g=     | +Git                          | =n=  |
+| =<leader>gh=    | Hunks                         | =n=  |
+| =<leader>h=     | +Haunt                        | =n=  |
+| =<leader>o=     | +Opencode                     | =n=  |
+| =<leader>Q=     | +quit/session                 | =n=  |
+| =<leader>s=     | +Search                       | =n=  |
+| =<leader>u=     | +UI                           | =n=  |
+| =<leader>x=     | +diagnostics/quickfix         | =n=  |
+| =<leader><Tab>= | +Tabs                         | =n=  |
+| =g=             | goto                          | =n=  |
+| =gj=            | Flash                         | =n=  |
+| =s=             | +Surround                     | =n=  |
+| =z=             | fold                          | =n=  |
+| =[=             | prev                          | =n=  |
+| =]=             | next                          | =n=  |
+| =<C-w><space>=  | Window Hydra Mode (which-key) | =n=  |
+
+** Snacks (picker / buffers / files / git / toggles)
+
+[[https://github.com/folke/snacks.nvim][folke/snacks.nvim]]
+
+| Key               | Description                          | Mode     |
+|-------------------+--------------------------------------+----------|
+| =<leader>/=       | Grep                                 | =n=      |
+| =<C-/>=           | Open terminal                        | =n=      |
+| =<C-_>=           | Open terminal (which_key_ignore)     | =n=      |
+| =<leader>fb=      | Buffers                              | =n=      |
+| =<leader>bb=      | Buffers list                         | =n=      |
+| =<leader>bd=      | Delete buffer                        | =n=      |
+| =<leader>bk=      | Delete buffer                        | =n=      |
+| =<leader>bo=      | Delete other buffers                 | =n=      |
+| =<leader>b/=      | Grep buffers                         | =n=      |
+| =<leader>bm=      | Modified buffers                     | =n=      |
+| =<leader>ff=      | Find files                           | =n=      |
+| =<leader>fr=      | Recent (cwd)                         | =n=      |
+| =<leader>fe=      | Explorer                             | =n=      |
+| =<leader>fE=      | Explorer (right sidebar)             | =n=      |
+| =<leader>fc=      | Config files                         | =n=      |
+| =<leader>fz=      | Zoxide                               | =n=      |
+| =<leader>fp=      | Projects                             | =n=      |
+| =<leader>f.=      | Find files in current file's dir     | =n=      |
+| =<leader>sl=      | Buffer lines                         | =n=      |
+| =<leader>sb=      | Grep buffers                         | =n=      |
+| =<leader>s;=      | Command history                      | =n=      |
+| =<leader>sC=      | Commands                             | =n=      |
+| =<leader>sd=      | Buffer diagnostics                   | =n=      |
+| =<leader>sD=      | Diagnostics                          | =n=      |
+| =<leader>sg=      | Grep                                 | =n=      |
+| =<leader>sj=      | Jumps                                | =n=      |
+| =<leader>sk=      | Keymaps                              | =n=      |
+| =<leader>sm=      | Marks                                | =n=      |
+| =<leader>sq=      | Quickfix list                        | =n=      |
+| =<leader><Space>= | Resume picker                        | =n=      |
+| =<leader>sw=      | Search word / visual selection       | =n=, =x= |
+| =<leader>s"=      | Registers                            | =n=      |
+| =<leader>s/=      | Search history                       | =n=      |
+| =<leader>sc=      | Search code snippets                 | =n=      |
+| =<M-s>=           | Search code snippets                 | =n=, =i= |
+| =<leader>sy=      | Yanky ring history                   | =n=      |
+| =<C-r><C-r>=      | Yanky ring history                   | =i=      |
+| =<C-r><C-x>=      | Registers 0-9                        | =i=      |
+| =<leader>su=      | Undo history                         | =n=      |
+| =z==              | Spelling suggestions (Snacks picker) | =n=      |
+| =<leader>gb=      | Git branches                         | =n=      |
+| =<leader>gc=      | Browse file commits                  | =n=      |
+| =<leader>gl=      | Git log line                         | =n=      |
+| =<leader>gC=      | Browse commits                       | =n=      |
+| =<leader>gs=      | Git status                           | =n=      |
+| =<leader>gf=      | Git files                            | =n=      |
+| =<leader>gS=      | Git stash                            | =n=      |
+| =<leader>uT=      | Toggle Treesitter (Snacks toggle)    | =n=      |
+| =<leader>uS=      | Toggle scroll (Snacks toggle)        | =n=      |
+| =<leader>uw=      | Toggle wrap                          | =n=      |
+| =<leader>ul=      | Toggle relative number               | =n=      |
+| =<leader>uD=      | Toggle document color                | =n=      |
+
+Snacks explorer (inside picker list):
+| Key         | Description                    | Mode |
+|-------------+--------------------------------+------|
+| =<leader>c= | Copy path                      | list |
+| =<leader>/= | Search file path (grep in dir) | list |
+
+Snacks picker input:
+| Key     | Description               | Mode     |
+|---------+---------------------------+----------|
+| =<c-n>= | History forward           | =i=, =n= |
+| =<c-p>= | History back              | =i=, =n= |
+| =<m-s>= | Search file path          | =i=, =n= |
+| =<c-s>= | Bufwrite (buffers source) | =i=, =n= |
+
+** Flash
+
+[[https://github.com/folke/flash.nvim][folke/flash.nvim]]
+
+| Key         | Description                      | Mode          |
+|-------------+----------------------------------+---------------|
+| =gjj=       | Flash jump                       | =n=, =x=, =o= |
+| =gjr=       | Flash repeat last search         | =n=, =x=, =o= |
+| =gjt=       | Flash Treesitter                 | =n=, =x=, =o= |
+| =gjl=       | Flash jump to line               | =n=, =x=, =o= |
+| =r=         | Remote Flash                     | =o=           |
+| =R=         | Treesitter Search                | =o=, =x=      |
+| =<c-s>=     | Toggle Flash Search              | =c=           |
+| =<c-space>= | Treesitter incremental selection | =n=, =x=, =o= |
+
+** Yazi
+
+[[https://github.com/mikavilpas/yazi.nvim][mikavilpas/yazi.nvim]]
+
+| Key          | Description               | Mode     |
+|--------------+---------------------------+----------|
+| =<C-w><C-e>= | Open yazi at current file | =n=, =v= |
+| =<c-up>=     | Resume last yazi session  | =n=      |
+
+** Grug-far
+
+[[https://github.com/MagicDuck/grug-far.nvim][MagicDuck/grug-far.nvim]]
+
+| Key          | Description        | Mode     |
+|--------------+--------------------+----------|
+| =<leader>sR= | Search and Replace | =n=, =v= |
+
+** mini.files
+
+[[https://github.com/echasnovski/mini.files][echasnovski/mini.files]]
+
+| Key          | Description                           | Mode |
+|--------------+---------------------------------------+------|
+| =-=          | Open mini.files at current file / cwd | =n=  |
+| =<leader>f-= | Open mini.files at current file / cwd | =n=  |
+
+Inside mini.files:
+| Key    | Action      |
+|--------+-------------|
+| =<CR>= | go_in_plus  |
+| =H=    | go_out      |
+| =h=    | go_out_plus |
+| =.=    | reveal_cwd  |
+| =s=    | synchronize |
+| =,=    | reset       |
+
+** mini.surround / nvim-emmet
+
+[[https://github.com/echasnovski/mini.surround][echasnovski/mini.surround]] · [[https://github.com/olrtg/nvim-emmet][olrtg/nvim-emmet]]
+
+| Key   | Description                  | Mode     |
+|-------+------------------------------+----------|
+| =sa=  | Add surrounding              | =n=, =x= |
+| =sd=  | Delete surrounding           | =n=      |
+| =sf=  | Find right surrounding       | =n=      |
+| =sr=  | Replace surrounding          | =n=      |
+| =sae= | Wrap with Emmet abbreviation | =n=, =v= |
+
+** Haunt
+
+[[https://github.com/TheNoeTrevino/haunt.nvim][TheNoeTrevino/haunt.nvim]]
+
+| Key          | Description                          | Mode |
+|--------------+--------------------------------------+------|
+| =<leader>ha= | Annotate                             | =n=  |
+| =<leader>ht= | Toggle annotation                    | =n=  |
+| =<leader>hT= | Toggle all annotations               | =n=  |
+| =<leader>hc= | Delete bookmark                      | =n=  |
+| =<leader>hC= | Delete all bookmarks                 | =n=  |
+| =<leader>hp= | Previous bookmark                    | =n=  |
+| =<leader>hn= | Next bookmark                        | =n=  |
+| =<leader>hl= | Show annotations picker              | =n=  |
+| =<leader>hq= | Send hauntings to QF (buffer)        | =n=  |
+| =<leader>hQ= | Send hauntings to QF (all)           | =n=  |
+| =<leader>hy= | Send hauntings to clipboard (buffer) | =n=  |
+| =<leader>hY= | Send hauntings to clipboard (all)    | =n=  |
+
+Haunt picker:
+| Key | Action          | Mode |
+|-----+-----------------+------|
+| =d= | Delete          | =n=  |
+| =a= | Edit annotation | =n=  |
+
+** Gitsigns
+
+[[https://github.com/lewis6991/gitsigns.nvim][lewis6991/gitsigns.nvim]]
+
+| Key           | Description              | Mode     |
+|---------------+--------------------------+----------|
+| =]h=          | Next hunk                | =n=      |
+| =[h=          | Prev hunk                | =n=      |
+| =]H=          | Last hunk                | =n=      |
+| =[H=          | First hunk               | =n=      |
+| =<leader>ghs= | Stage hunk               | =n=, =x= |
+| =<leader>ghr= | Reset hunk               | =n=, =x= |
+| =<leader>gr=  | Reset hunk               | =n=, =x= |
+| =<leader>ghS= | Stage buffer             | =n=      |
+| =<leader>ghu= | Undo stage hunk          | =n=      |
+| =<leader>ghR= | Reset buffer             | =n=      |
+| =<leader>gR=  | Reset buffer             | =n=      |
+| =<leader>ghp= | Preview hunk inline      | =n=      |
+| =<leader>gp=  | Preview hunk inline      | =n=      |
+| =<leader>ghb= | Blame line               | =n=      |
+| =<leader>ghB= | Blame buffer             | =n=      |
+| =<leader>ghd= | Diff this                | =n=      |
+| =<leader>ghD= | Diff this =~=            | =n=      |
+| =ih=          | Select hunk (textobject) | =o=, =x= |
+
+** Grapple
+
+[[https://github.com/cbochs/grapple.nvim][cbochs/grapple.nvim]]
+
+| Key            | Description           | Mode |
+|----------------+-----------------------+------|
+| =<leader>fg=   | Grapple file (toggle) | =n=  |
+| =gB=           | Grapple list          | =n=  |
+| =<leader>1..9= | Grapple to file 1..9  | =n=  |
+
+** Improved Search
+
+[[https://github.com/backdround/improved-search.nvim][backdround/improved-search.nvim]]
+
+| Key  | Description                  | Mode |
+|------+------------------------------+------|
+| =!=  | Search current word          | =n=  |
+| =g!= | Search current word (strict) | =n=  |
+| =!=  | Search in place              | =x=  |
+| =g!= | Search in place (strict)     | =x=  |
+| =*=  | Search forward               | =x=  |
+| =g*= | Search forward (strict)      | =x=  |
+| =#=  | Search backward              | =x=  |
+| =g#= | Search backward (strict)     | =x=  |
+
+** vim-illuminate
+
+[[https://github.com/RRethy/vim-illuminate][RRethy/vim-illuminate]]
+
+| Key          | Description                       | Mode |
+|--------------+-----------------------------------+------|
+| =]]=         | Next reference                    | =n=  |
+| =[[=         | Prev reference                    | =n=  |
+| =<leader>ux= | Toggle Illuminate (Snacks toggle) | =n=  |
+
+** nvim-tmux-navigator
+
+[[https://github.com/christoomey/vim-tmux-navigator][christoomey/vim-tmux-navigator]]
+
+| Key     | Description            | Mode |
+|---------+------------------------+------|
+| =<c-h>= | Tmux navigate left     | =n=  |
+| =<c-j>= | Tmux navigate down     | =n=  |
+| =<c-k>= | Tmux navigate up       | =n=  |
+| =<c-l>= | Tmux navigate right    | =n=  |
+| =<c-\>= | Tmux navigate previous | =n=  |
+
+** meow.yarn
+
+[[https://github.com/AGutierrezR/meow.yarn.nvim][AGutierrezR/meow.yarn.nvim]]
+
+| Key           | Description                  | Mode |
+|---------------+------------------------------+------|
+| =<leader>cyi= | Call Hierarchy: Callers      | =n=  |
+| =<leader>cyo= | Call Hierarchy: Callees      | =n=  |
+| =<leader>cyl= | Call Hierarchy: Re-open last | =n=  |
+
+** Persistence
+
+[[https://github.com/folke/persistence.nvim][folke/persistence.nvim]]
+
+| Key          | Description                | Mode |
+|--------------+----------------------------+------|
+| =<leader>Qs= | Restore session            | =n=  |
+| =<leader>QS= | Select session             | =n=  |
+| =<leader>Ql= | Restore last session       | =n=  |
+| =<leader>Qd= | Don't save current session | =n=  |
+
+** Conform (format)
+
+[[https://github.com/stevearc/conform.nvim][stevearc/conform.nvim]]
+
+| Key          | Description          | Mode     |
+|--------------+----------------------+----------|
+| =<leader>==  | Format file or range | =n=, =v= |
+| =<leader>cf= | Format               | =n=, =v= |
+
+** Yanky
+
+[[https://github.com/gbprod/yanky.nvim][gbprod/yanky.nvim]]
+
+| Key  | Description          | Mode     |
+|------+----------------------+----------|
+| =p=  | Yanky put after      | =n=, =x= |
+| =P=  | Yanky put before     | =n=, =x= |
+| =[y= | Yanky previous entry | =n=      |
+| =]y= | Yanky next entry     | =n=      |
+
+** DAP
+
+[[https://github.com/mfussenegger/nvim-dap][mfussenegger/nvim-dap]] · [[https://github.com/rcarriga/nvim-dap-ui][rcarriga/nvim-dap-ui]]
+
+| Key          | Description                   | Mode     |
+|--------------+-------------------------------+----------|
+| =<leader>dB= | Conditional breakpoint        | =n=      |
+| =<leader>db= | Breakpoint                    | =n=      |
+| =<leader>dd= | Continue                      | =n=      |
+| =<leader>dC= | Run to cursor                 | =n=      |
+| =<leader>di= | Step into                     | =n=      |
+| =<leader>dj= | Down                          | =n=      |
+| =<leader>dk= | Up                            | =n=      |
+| =<leader>dl= | Run last                      | =n=      |
+| =<leader>do= | Step out                      | =n=      |
+| =<leader>dO= | Step over                     | =n=      |
+| =<leader>dP= | Pause                         | =n=      |
+| =<leader>dr= | REPL                          | =n=      |
+| =<leader>ds= | Session                       | =n=      |
+| =<leader>dt= | Terminate                     | =n=      |
+| =<leader>dw= | Widgets                       | =n=      |
+| =<leader>du= | DAP UI toggle                 | =n=      |
+| =<leader>de= | Eval                          | =n=, =x= |
+| =<leader>dW= | Watch expression under cursor | =n=, =v= |
+| =<leader>dR= | Send expression to REPL       | =n=, =v= |
+
+** nvim-ufo (folds, currently disabled in config)
+
+[[https://github.com/kevinhwang91/nvim-ufo][kevinhwang91/nvim-ufo]]
+
+| Key  | Description       | Mode |
+|------+-------------------+------|
+| =zR= | Open all folds    | =n=  |
+| =zM= | Close all folds   | =n=  |
+| =zK= | Peek fold / hover | =n=  |
+
+** Treesitter
+
+[[https://github.com/nvim-treesitter/nvim-treesitter][nvim-treesitter/nvim-treesitter]] · [[https://github.com/nvim-treesitter/nvim-treesitter-textobjects][nvim-treesitter-textobjects]]
+
+| Key  | Description          | Mode          |
+|------+----------------------+---------------|
+| =]f= | Next function start  | =n=, =x=, =o= |
+| =[f= | Prev function start  | =n=, =x=, =o= |
+| =]c= | Next class start     | =n=, =x=, =o= |
+| =[c= | Prev class start     | =n=, =x=, =o= |
+| =]a= | Next parameter start | =n=, =x=, =o= |
+| =[a= | Prev parameter start | =n=, =x=, =o= |
+
+** treesitter-unit
+
+[[https://github.com/David-Kunz/treesitter-unit][David-Kunz/treesitter-unit]]
+
+| Key | Description            | Mode     |
+|-----+------------------------+----------|
+| =u= | Select treesitter unit | =x=, =o= |
+
+** mini.operators
+
+[[https://github.com/echasnovski/mini.operators][echasnovski/mini.operators]]
+
+| Key  | Description                | Mode     |
+|------+----------------------------+----------|
+| =cx= | Exchange text              | =n=, =x= |
+| =cm= | Multiply text              | =n=, =x= |
+| =cr= | Replace text with register | =n=, =x= |
+| =cs= | Sort text                  | =n=, =x= |
+
+** Window
+
+[[https://github.com/declancm/maximize.nvim][declancm/maximize.nvim]] · [[https://github.com/yorickpeterse/nvim-window][yorickpeterse/nvim-window]]
+
+| Key      | Description                 | Mode |
+|----------+-----------------------------+------|
+| =<C-w>t= | Maximize window             | =n=  |
+| =<C-w>w= | nvim-window: Jump to window | =n=  |
+
+** nvim-spider
+
+[[https://github.com/chrisgrieser/nvim-spider][chrisgrieser/nvim-spider]]
+
+| Key  | Description        | Mode          |
+|------+--------------------+---------------|
+| =w=  | Spider word motion | =n=, =o=, =x= |
+| =e=  | Spider end motion  | =n=, =o=, =x= |
+| =b=  | Spider back motion | =n=, =o=, =x= |
+| =ge= | Spider ge motion   | =n=, =o=, =x= |
+
+** 99
+
+[[https://github.com/AGutierrezR/99][AGutierrezR/99]]
+
+| Key           | Description                      | Mode     |
+|---------------+----------------------------------+----------|
+| =<leader>av=  | 99: Visual selection             | =v=      |
+| =<leader>al=  | 99: Current line                 | =n=      |
+| =<leader>af=  | 99: Function                     | =n=      |
+| =<leader>ab=  | 99: Block                        | =n=      |
+| =<leader>a.=  | 99: Saved prompts                | =v=      |
+| =<leader>a.l= | 99: Saved prompts (Current line) | =n=      |
+| =<leader>a.f= | 99: Saved prompts (Function)     | =n=      |
+| =<leader>a.b= | 99: Saved prompts (Block)        | =n=      |
+| =<leader>ap=  | 99: Prompts                      | =v=      |
+| =<leader>apl= | 99: Prompts (Current line)       | =n=      |
+| =<leader>apf= | 99: Prompts (Function)           | =n=      |
+| =<leader>apb= | 99: Prompts (Block)              | =n=      |
+| =<leader>aD=  | 99: Delete saved prompts         | =n=      |
+| =<leader>as=  | 99: Search                       | =n=      |
+| =<leader>ax=  | 99: Stop all requests            | =n=      |
+| =<leader>ac=  | 99: Clear chat history           | =n=      |
+| =<leader>ao=  | 99: Open prompt with selection   | =n=      |
+| =<leader>at=  | 99: Open tutorial                | =n=, =x= |
+| =<leader>am=  | 99: Open select model            | =n=, =x= |
+| =<leader>aP=  | 99: Open select provider         | =n=, =x= |
+
+** Sidekick
+
+[[https://github.com/folke/sidekick.nvim][folke/sidekick.nvim]]
+
+| Key          | Description            | Mode     |
+|--------------+------------------------+----------|
+| =<leader>oo= | Sidekick Opencode      | =x=, =n= |
+| =<leader>od= | Detach a CLI Session   | =n=      |
+| =<leader>ot= | Send This              | =x=, =n= |
+| =<leader>ob= | Send Buffers           | =n=      |
+| =<leader>of= | Send File              | =n=      |
+| =<leader>ov= | Send Visual Selection  | =x=      |
+| =<leader>op= | Sidekick Select Prompt | =n=, =x= |
+
+** Org
+
+[[https://github.com/xheisenbugx/org.nvim][xheisenbugx/org.nvim]]
+
+| Key          | Description      | Mode |
+|--------------+------------------+------|
+| =<leader>ww= | org: Open refile | =n=  |
+
+** Outline
+
+[[https://github.com/hedyhli/outline.nvim][hedyhli/outline.nvim]]
+
+| Key          | Description    | Mode |
+|--------------+----------------+------|
+| =<leader>cO= | Toggle outline | =n=  |
+
+** Trouble / Quicker
+
+[[https://github.com/folke/trouble.nvim][folke/trouble.nvim]] · [[https://github.com/stevearc/quicker.nvim][stevearc/quicker.nvim]]
+
+| Key                   | Description                  | Mode |
+|-----------------------+------------------------------+------|
+| =<leader>xx=          | Diagnostics (Trouble)        | =n=  |
+| =<leader>xX=          | Buffer Diagnostics (Trouble) | =n=  |
+| =<leader>xt=          | Todo (Trouble)               | =n=  |
+| =<leader>xL=          | Location List (Trouble)      | =n=  |
+| =<leader>xQ=          | Quickfix List (Trouble)      | =n=  |
+| =>= (quickfix buffer) | Expand quickfix context      | =n=  |
+| =<= (quickfix buffer) | Collapse quickfix context    | =n=  |
+
+** Copilot
+
+[[https://github.com/zbirenbaum/copilot.lua][zbirenbaum/copilot.lua]]
+
+| Key     | Description        | Mode |
+|---------+--------------------+------|
+| =<C-l>= | Accept suggestion  | =i=  |
+| =<C-g>= | Next suggestion    | =i=  |
+| =<C-G>= | Prev suggestion    | =i=  |
+| =<C-e>= | Dismiss suggestion | =i=  |
+
+** CsvView
+
+[[https://github.com/hat0uma/csvview.nvim][hat0uma/csvview.nvim]]
+
+| Key         | Description              | Mode     |
+|-------------+--------------------------+----------|
+| =if=        | Text object: field inner | =o=, =x= |
+| =af=        | Text object: field outer | =o=, =x= |
+| =<Tab>=     | Jump next field end      | =n=, =v= |
+| =<S-Tab>=   | Jump prev field end      | =n=, =v= |
+| =<Enter>=   | Jump next row            | =n=, =v= |
+| =<S-Enter>= | Jump prev row            | =n=, =v= |
+
+** Markdown Preview
+
+[[https://github.com/iamcco/markdown-preview.nvim][iamcco/markdown-preview.nvim]]
+
+No keymap; commands: =:MarkdownPreviewToggle=, =:MarkdownPreview=, =:MarkdownPreviewStop=.
+
+** Zen Mode / Pencil
+
+[[https://github.com/folke/zen-mode.nvim][folke/zen-mode.nvim]] · [[https://github.com/preservim/vim-pencil][preservim/vim-pencil]]
+
+| Key          | Description | Mode |
+|--------------+-------------+------|
+| =<leader>uz= | Zen Mode    | =n=  |
+
+** Todo-comments
+
+[[https://github.com/folke/todo-comments.nvim][folke/todo-comments.nvim]]
+
+| Key          | Description               | Mode |
+|--------------+---------------------------+------|
+| =<leader>st= | Show TODO (Snacks picker) | =n=  |
+
+** LSP (buffer-local on LspAttach)
+
+[[https://github.com/neovim/nvim-lspconfig][neovim/nvim-lspconfig]]
+
+| Key           | Description                      | Mode |
+|---------------+----------------------------------+------|
+| =gd=          | Goto Definition                  | =n=  |
+| =grD=         | Goto Declaration                 | =n=  |
+| =gri=         | Goto Implementation              | =n=  |
+| =cd=          | Rename Symbol                    | =n=  |
+| =grn=         | Rename Symbol                    | =n=  |
+| =grr=         | Goto References                  | =n=  |
+| =grt=         | Goto Type Definition             | =n=  |
+| =gs=          | Goto Document Symbols            | =n=  |
+| =gS=          | Goto Workspace Symbols           | =n=  |
+| =K=           | Hover                            | =n=  |
+| =g.=          | Code Action                      | =n=  |
+| =gra=         | Code Action                      | =n=  |
+| =<leader>ss=  | Goto Document Symbols (filtered) | =n=  |
+| =<leader>cm=  | Mason                            | =n=  |
+| =<leader>cli= | LspInfo (checkhealth)            | =n=  |
+| =<leader>clb= | LspInfo buffer                   | =n=  |
+| =<leader>clr= | LspRestart                       | =n=  |
+| =<leader>cd=  | Line diagnostics (float)         | =n=  |
+| =<leader>ct=  | Toggle Inlay Hints               | =n=  |
+
