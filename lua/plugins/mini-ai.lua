@@ -14,10 +14,10 @@ return {
         around = "a",
         inside = "i",
         -- Next/last variants
-        -- around_next = "an",
-        -- inside_next = "in",
-        -- around_last = "al",
-        -- inside_last = "il",
+        around_next = "",
+        inside_next = "",
+        around_last = "",
+        inside_last = "",
       },
       -- -- Number of lines within which textobject is searched
       -- n_lines = 50,
