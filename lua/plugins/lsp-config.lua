@@ -136,7 +136,8 @@ return {
             -- Enable code lens for reference counts (if supported)
             if client_supports_method(client, vim.lsp.protocol.Methods.textDocument_codeLens, event.buf) then
               local function check_codelens_support()
-                local clients = vim.lsp.get_active_clients({ bufnr = 0 })
+                -- Use get_clients (available since Neovim 0.10) for reliability
+                local clients = vim.lsp.get_clients({ bufnr = 0 }) or {}
                 for _, c in ipairs(clients) do
                   if c.server_capabilities.codeLensProvider then
                     return true
