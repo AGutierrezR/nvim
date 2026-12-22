@@ -475,7 +475,7 @@ return {
           Snacks.picker.yanky()
         end,
         desc = "Yanky Ring History",
-        mode = { "i" }
+        mode = { "i" },
       },
       {
         "<C-r><C-x>",
@@ -580,8 +580,17 @@ return {
 
           -- Fix: image placement stays hidden after switching buffers back.
           snacks_utils.patch_image_placement()
+        end,
+      })
+
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = "*",
+        group = vim.api.nvim_create_augroup("set_doc_inline", {}),
+        callback = function(e)
           -- Avoid inline image rendering in HTML/CSS buffers.
-          snacks_utils.patch_image_doc_langs()
+          -- Enable inline images only for allowed languages (default: markdown).
+          -- See user's autocmd pattern: checking file type and setting config accordingly.
+          snacks_utils.set_image_doc_inline(e.match)
         end,
       })
     end,

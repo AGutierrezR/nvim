@@ -189,7 +189,9 @@ M.registers_0_9 = {
   preview = "preview",
   confirm = function(picker, item)
     picker:close()
-    if not item then return end
+    if not item then
+      return
+    end
     vim.cmd("startinsert!")
     vim.defer_fn(function()
       vim.api.nvim_put(vim.split(item.value, "\n", { plain = true }), "c", true, true)
@@ -223,26 +225,14 @@ end
 ---Extend this list to enable more (e.g. table.insert(require("utils.snacks").image_doc_allowed, "latex")).
 M.image_doc_allowed = { "markdown" }
 
----Render inline images only for languages in `M.image_doc_allowed` (snacks image doc).
----Pass `langs` to override the allowlist for a single call.
----@param langs? string[]
+---Set `Snacks.image.config.doc.inline` based on whether a language allows inline images.
+---@param lang string Language name (e.g. "markdown", "lua")
 ---@return nil
-M.patch_image_doc_langs = function(langs)
-  local allowed = langs or M.image_doc_allowed
-  local allowed_set = {}
-  for _, lang in ipairs(allowed) do
-    allowed_set[lang] = true
-  end
-  local ok, Image = pcall(require, "snacks.image")
-  if not (ok and Image and type(Image.langs) == "function") then
-    return
-  end
-  local orig_langs = Image.langs
-  Image.langs = function()
-    local langs_list = orig_langs()
-    return vim.tbl_filter(function(lang)
-      return allowed_set[lang] == true
-    end, langs_list or {})
+M.set_image_doc_inline = function(lang)
+  if vim.list_contains(M.image_doc_allowed, lang) then
+    Snacks.image.config.doc.inline = true
+  else
+    Snacks.image.config.doc.inline = false
   end
 end
 
@@ -258,7 +248,9 @@ M.patch_spelling = function()
   vim_source.spelling = function(...)
     local items = orig_spelling(...)
     local bad = vim.fn.spellbadword()[1]
-    if bad == "" then bad = vim.fn.expand("<cword>") end
+    if bad == "" then
+      bad = vim.fn.expand("<cword>")
+    end
     for idx, item in ipairs(items or {}) do
       item.action = function(...)
         local cursor = vim.api.nvim_win_get_cursor(0)
