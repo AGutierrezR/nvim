@@ -178,6 +178,7 @@ keymap({ "n" }, "gY", '"+y$', { desc = "Yank to clipboard EOL" })
 -- paste from the system clipboard
 -- keymap({ "n", "v" }, "<leader>p", '"+p', { desc = "Paste from system clipboard" })
 keymap({ "n", "v" }, "gp", '"+p', { desc = "Paste from system clipboard" })
+keymap({ "n", "v" }, "gP", '"+P', { desc = "Paste from system clipboard (above)" })
 
 -- Helper function to insert empty lines
 _G.put_empty_line = function(put_above)
